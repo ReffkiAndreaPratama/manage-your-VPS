@@ -1,0 +1,19 @@
+# Scaffolding; not verified here. Set FLEETPANEL_SECRET_KEY for production.
+services:
+  fleetpanel:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - fleetpanel-data:/data
+    environment:
+      FLEETPANEL_PORT: "3000"
+      FLEETPANEL_DATA_DIR: /data
+      FLEETPANEL_SECRET_KEY: ${FLEETPANEL_SECRET_KEY:-}
+      FLEETPANEL_METRICS_INTERVAL_MS: "60000"
+    restart: unless-stopped
+
+volumes:
+  fleetpanel-data: {}
